@@ -1,0 +1,28 @@
+<div class="incidents-section">
+  <h2 class="incidents-title">Past Incidents</h2>
+
+  <div *ngFor="let dayGroup of incidents" class="incident-day">
+    <h3 class="incident-date">{{ dayGroup.date }}</h3>
+
+    <div *ngFor="let incident of dayGroup.incidents" class="incident-item">
+      <div *ngIf="incident.title" class="incident-with-details">
+        <p class="incident-title">{{ incident.title }}</p>
+
+        <div class="incident-status">
+          <span class="status-badge resolved">{{ incident.status }}</span>
+          <span class="status-message">{{ incident.statusMessage }}</span>
+        </div>
+
+        <p class="incident-time">{{ incident.time }}</p>
+
+        <p class="incident-description">
+          <strong>{{ incident.status }} -</strong> {{ incident.description }}
+        </p>
+      </div>
+
+      <div *ngIf="!incident.title" class="incident-summary">
+        <p>{{ incident.text }}</p>
+      </div>
+    </div>
+  </div>
+</div>

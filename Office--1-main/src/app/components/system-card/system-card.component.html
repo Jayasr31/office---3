@@ -1,0 +1,40 @@
+<div class="system-card">
+  <div class="card-header">
+    <div class="system-name">{{ system.name }}</div>
+    <div class="status-label" [ngStyle]="{ color: getStatusColor() }">
+      {{ system.status }}
+    </div>
+  </div>
+
+  <div class="uptime-bar-container">
+    <div class="uptime-stripes"
+      (mousemove)="onBarHover($event)"
+      (mouseleave)="onSegmentLeave()">
+      <div 
+        *ngFor="let segment of segments; let i = index" 
+        class="uptime-segment"
+        [class.operational]="segment.status === 'operational'"
+        [class.degraded]="segment.status === 'degraded'"
+        [class.down]="segment.status === 'down'"
+        [class.hovered]="hoveredSegment?.index === i"
+        [attr.data-index]="i"
+        [title]="segment.date">
+      </div>
+    </div>
+  </div>
+
+  <div class="tooltip" *ngIf="showTooltip && hoveredSegment" 
+    [style.left.px]="tooltipPosition.x"
+    [style.top.px]="tooltipPosition.y">
+    <div class="tooltip-content">
+      <strong>{{ hoveredSegment.date }}</strong>
+      <p>{{ system.uptime }}% uptime</p>
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <span class="date-label">{{ system.startDate }}</span>
+    <span class="uptime-label">{{ system.uptime }}% uptime</span>
+    <span class="date-label">{{ system.currentDate }}</span>
+  </div>
+</div>

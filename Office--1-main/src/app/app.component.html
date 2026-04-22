@@ -1,0 +1,20 @@
+<div class="container">
+  <app-header></app-header>
+
+  <div class="main-content">
+    <app-status-banner [allOperational]="allOperational"></app-status-banner>
+
+    <div class="systems-section">
+      <div class="uptime-header">
+        <span>Uptime over the past 90 days.</span>
+        <a href="#" class="view-historical">View historical uptime</a>
+      </div>
+
+      <div class="systems-list">
+        <app-system-card *ngFor="let system of systems" [system]="system"></app-system-card>
+      </div>
+    </div>
+
+    <app-incidents [incidents]="incidents"></app-incidents>
+  </div>
+</div>

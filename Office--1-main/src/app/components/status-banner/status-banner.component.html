@@ -1,0 +1,8 @@
+<div class="status-banner">
+  <div *ngIf="allOperational" class="status-message operational">
+    All Systems Operational
+  </div>
+  <div *ngIf="!allOperational" class="status-message degraded">
+    System Degraded
+  </div>
+</div>
