@@ -28,8 +28,16 @@ export class AppComponent implements OnInit {
 
   constructor(private statusService: StatusService) {}
 
-  ngOnInit() {
-    this.systems = this.statusService.getSystems();
-    this.incidents = this.statusService.getIncidents();
+  async ngOnInit() {
+    try {
+      this.systems = await this.statusService.getSystems();
+      this.incidents = await this.statusService.getIncidents();
+      console.log('Loaded systems:', this.systems);
+      console.log('Loaded incidents:', this.incidents);
+    } catch (error) {
+      console.error('Unable to load status data from backend:', error);
+      this.systems = [];
+      this.incidents = [];
+    }
   }
 }

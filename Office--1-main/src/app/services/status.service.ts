@@ -4,83 +4,47 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class StatusService {
-  getSystems() {
-    return [
-      {
-        name: 'Admin Panel',
-        status: 'Operational',
-        uptime: 100.0,
-        startDate: '90 days ago',
-        currentDate: 'Today'
-      },
-      {
-        name: 'One-time payment',
-        status: 'Operational',
-        uptime: 100.0,
-        startDate: '90 days ago',
-        currentDate: 'Today'
-      },
-      {
-        name: 'Customer registration',
-        status: 'Operational',
-        uptime: 100.0,
-        startDate: '90 days ago',
-        currentDate: 'Today'
-      },
-      {
-        name: 'Customer portal',
-        status: 'Operational',
-        uptime: 100.0,
-        startDate: '90 days ago',
-        currentDate: 'Today'
-      }
-    ];
+  private backendUrl: string;
+
+  constructor() {
+    // Use a relative API path so Angular can proxy requests during development.
+    this.backendUrl = '';
+    console.log('Using relative backend URL path for API proxying');
   }
 
-  getIncidents() {
-    return [
-      {
-        date: 'Apr 22, 2026',
-        incidents: [
-          { text: 'No incidents reported today.' }
-        ]
-      },
-      {
-        date: 'Apr 21, 2026',
-        incidents: [
-          { text: 'No incidents reported.' }
-        ]
-      },
-      {
-        date: 'Apr 20, 2026',
-        incidents: [
-          { text: 'No incidents reported.' }
-        ]
-      },
-      {
-        date: 'Apr 19, 2026',
-        incidents: [
-          { text: 'No incidents reported.' }
-        ]
-      },
-      {
-        date: 'Apr 18, 2026',
-        incidents: [
-          { text: 'No incidents reported.' }
-        ]
-      },
-      {
-        date: 'Apr 17, 2026',
-        incidents: [
-          {
-            title: 'Problems with inbound customer service calls with Swedish support line',
-            status: 'Resolved',
-            statusMessage: 'This incident has been resolved.',
-            time: 'Apr 17, 14:07 EEST',
-            description: 'Our customer service provider is facing problems with inbound customer service calls with Swedish support line.'
-          }
-        ]
+  async getSystems() {
+    console.log('Fetching systems from:', this.backendUrl + '/api/status');
+    try {
+      const response = await fetch(`${this.backendUrl}/api/status`);
+      console.log('Response status:', response.status, response.statusText);
+      if (!response.ok) {
+        console.error('Response not ok:', response.status);
+        throw new Error(`Failed to load system status from backend: ${response.status}`);
       }
-    ];
+      const data = await response.json();
+      console.log('Systems response:', data);
+      return data;
+    } catch (error) {
+      console.error('Error fetching systems:', error);
+      throw error;
+    }
+  }
+
+  async getIncidents() {
+    console.log('Fetching incidents from:', this.backendUrl + '/api/incidents');
+    try {
+      const response = await fetch(`${this.backendUrl}/api/incidents`);
+      console.log('Response status:', response.status, response.statusText);
+      if (!response.ok) {
+        console.error('Response not ok:', response.status);
+        throw new Error(`Failed to load incidents from backend: ${response.status}`);
+      }
+      const data = await response.json();
+      console.log('Incidents response:', data);
+      return data;
+    } catch (error) {
+      console.error('Error fetching incidents:', error);
+      throw error;
+    }
   }
 }

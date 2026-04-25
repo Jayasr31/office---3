@@ -30,12 +30,12 @@
 .uptime-bar-container {
   margin: 15px 0;
   position: relative;
-  height: 30px;
+  height: 50px;
 }
 
 .uptime-stripes {
   width: 100%;
-  height: 20px;
+  height: 30px;
   background: repeating-linear-gradient(
     90deg,
     #4caf50 0px,
@@ -43,19 +43,23 @@
     transparent 8px,
     transparent 10px
   );
-  border-radius: 2px;
+  border-radius: 4px;
   position: relative;
   cursor: pointer;
   display: flex;
   align-items: stretch;
+  border: 1px solid #ddd;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
 }
 
 .uptime-segment {
   flex: 1;
   height: 100%;
+  min-width: 2px;
   position: relative;
   transition: all 0.2s ease;
   border-radius: 1px;
+  margin: 0 0.5px;
 }
 
 .uptime-segment.operational {
@@ -86,7 +90,9 @@
 .uptime-segment.hovered {
   filter: brightness(0.9);
   opacity: 0.8;
+  box-shadow: 0 0 4px rgba(0,0,0,0.2);
 }
+
 
 .tooltip {
   position: fixed;

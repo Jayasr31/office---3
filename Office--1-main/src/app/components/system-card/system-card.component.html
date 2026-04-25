@@ -21,6 +21,10 @@
         [title]="segment.date">
       </div>
     </div>
+    <!-- DEBUG: Show segment count -->
+    <div style="font-size: 10px; color: #999; margin-top: 4px;">
+      Segments: {{ segments.length }}
+    </div>
   </div>
 
   <div class="tooltip" *ngIf="showTooltip && hoveredSegment" 

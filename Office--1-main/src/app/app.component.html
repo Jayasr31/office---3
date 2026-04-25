@@ -4,6 +4,11 @@
   <div class="main-content">
     <app-status-banner [allOperational]="allOperational"></app-status-banner>
 
+    <!-- DEBUG: Show loaded data -->
+    <div style="padding: 10px; background: #f0f0f0; margin: 10px 0; font-size: 12px;">
+      <strong>DEBUG:</strong> Systems loaded: {{ systems.length }}, Incidents loaded: {{ incidents.length }}
+    </div>
+
     <div class="systems-section">
       <div class="uptime-header">
         <span>Uptime over the past 90 days.</span>

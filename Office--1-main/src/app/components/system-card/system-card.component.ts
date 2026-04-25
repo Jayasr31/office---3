@@ -24,10 +24,19 @@ export class SystemCardComponent implements OnInit {
   tooltipPosition = { x: 0, y: 0 };
 
   ngOnInit() {
-    this.generateSegments();
+    if (this.system) {
+      this.generateSegments();
+    } else {
+      console.warn('System data not available for system-card component');
+    }
   }
 
   generateSegments() {
+    if (!this.system) {
+      console.warn('Cannot generate segments: system is undefined');
+      return;
+    }
+    
     const totalDays = 90;
     const segmentCount = 90;
     
@@ -36,10 +45,11 @@ export class SystemCardComponent implements OnInit {
       this.segments.push({
         index: i,
         status: 'operational',
-        percentage: this.system.uptime,
+        percentage: this.system.uptime || 100,
         date: `${daysAgo} days ago`
       });
     }
+    console.log(`Generated ${this.segments.length} segments for ${this.system.name}`);
   }
 
   onBarHover(event: MouseEvent) {
